@@ -124,4 +124,35 @@ class TemplateController extends Controller
 
     return response()->download($filePath, basename($template->file_excel));
 }
+
+/**
+ * Get the latest template for users
+ */
+public function getLatestTemplate()
+{
+    $template = Template::latest()->first();
+    return response()->json([
+        'exists' => $template ? true : false,
+        'template' => $template
+    ]);
+}
+
+/**
+ * Download template for users (public access with auth)
+ */
+public function userDownload(Template $template)
+{
+    if (!$template->file_excel) {
+        return redirect()->back()->with('error', 'File template tidak ditemukan.');
+    }
+
+    $filePath = storage_path('app/public/' . $template->file_excel);
+    
+    if (!file_exists($filePath)) {
+        return redirect()->back()->with('error', 'File fisik tidak ditemukan di storage.');
+    }
+
+    return response()->download($filePath, $template->nama_template . '.xlsx');
+}
+
 }

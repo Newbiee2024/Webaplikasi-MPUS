@@ -19,6 +19,7 @@ use App\Http\Controllers\Admin\PbjController;
 use App\Http\Controllers\PulsaRequestController;
 use App\Http\Controllers\Admin\TemplateController;
 use App\Http\Controllers\Admin\PemesananController;
+use App\Http\Controllers\UserTemplateController;
 
 // Route untuk cek session dan cookie
 Route::get('/debug-session', function() {
@@ -49,9 +50,22 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 // User Dashboard Route
 Route::middleware(['auth'])->get('/dashboard', [UserController::class, 'dashboard'])->name('user.dashboard');
 
+Route::get('/admin/pemesanan/history', [PemesananController::class, 'history'])->name('admin.pemesanan.history');
+
 // Route untuk download template penerima pulsa (untuk user)
 Route::middleware(['auth'])->get('/download-template-penerima', [App\Http\Controllers\TemplateDownloadController::class, 'downloadTemplate'])
     ->name('download.template.penerima');
+
+// Route untuk download template penerima pulsa (untuk user)
+Route::middleware(['auth'])->get('/download-template-penerima', [App\Http\Controllers\TemplateDownloadController::class, 'downloadTemplate'])
+    ->name('download.template.penerima');
+
+// ===== ROUTES UNTUK USER TEMPLATE =====
+Route::middleware(['auth'])->prefix('user/templates')->name('user.templates.')->group(function () {
+    Route::get('/', [UserTemplateController::class, 'index'])->name('index');
+    Route::get('/latest', [UserTemplateController::class, 'getLatest'])->name('latest');
+    Route::get('/{id}/download', [UserTemplateController::class, 'download'])->name('download');
+});
 
 Route::middleware(['auth'])->prefix('pulsa-requests')->name('pulsa-requests.')->group(function () {
     Route::get('/', [PulsaRequestController::class, 'index'])->name('index');
@@ -128,6 +142,18 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
         Route::get('/{template}/download', [TemplateController::class, 'download'])->name('download');
     });
     
+    // Download Surat Pesanan Word
+Route::get('/pemesanan/{id}/download-surat-word', [App\Http\Controllers\Admin\DownloadSuratWordController::class, 'download'])
+    ->name('pemesanan.download-surat-word');
+
+    // Download Lampiran dengan nama dinamis
+Route::get('/pemesanan/{id}/download-lampiran-dinamis', [App\Http\Controllers\Admin\DownloadLampiranController::class, 'download'])
+    ->name('pemesanan.download-lampiran-dinamis');
+    
+    // Download Surat Pesanan PDF dengan desain baru
+Route::get('/pemesanan/{id}/download-surat-pdf-baru', [App\Http\Controllers\Admin\DownloadSuratPdfBaruController::class, 'download'])
+    ->name('pemesanan.download-surat-pdf-baru');
+
     // Daftar Pemesanan
 Route::prefix('pemesanan')->name('pemesanan.')->group(function () {
     Route::get('/', [PemesananController::class, 'index'])->name('index');

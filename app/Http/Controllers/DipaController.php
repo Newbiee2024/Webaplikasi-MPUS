@@ -1,4 +1,5 @@
 <?php
+// app/Http/Controllers/DipaController.php
 
 namespace App\Http\Controllers;
 
@@ -7,9 +8,24 @@ use Illuminate\Http\Request;
 
 class DipaController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $dipas = Dipa::orderBy('id', 'asc')->paginate(10);
+        $query = Dipa::query();
+        
+        // Fitur pencarian
+        if ($request->has('search') && !empty($request->search)) {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('produk', 'like', "%{$search}%")
+                  ->orWhere('nama_perusahaan', 'like', "%{$search}%")
+                  ->orWhere('nama_rekanan', 'like', "%{$search}%")
+                  ->orWhere('alamat', 'like', "%{$search}%")
+                  ->orWhere('penanggung_jawab', 'like', "%{$search}%")
+                  ->orWhere('jabatan_penanggung_jawab', 'like', "%{$search}%");
+            });
+        }
+        
+        $dipas = $query->orderBy('id', 'desc')->paginate(10);
         return view('admin.dipa.index', compact('dipas'));
     }
 
@@ -22,20 +38,17 @@ class DipaController extends Controller
     {
         $request->validate([
             'produk' => 'required|string|max:255',
+            'nama_perusahaan' => 'required|string|max:255',
             'nama_rekanan' => 'required|string|max:255',
-            'alamat' => 'required|string|max:255',
-            'penanggung_jawab' => 'required|string|max:255'
+            'alamat' => 'required|string',
+            'penanggung_jawab' => 'required|string|max:255',
+            'jabatan_penanggung_jawab' => 'nullable|string|max:255'
         ]);
 
-        Dipa::create($request->only([
-            'produk',
-            'nama_rekanan',
-            'alamat',
-            'penanggung_jawab'
-        ]));
+        Dipa::create($request->all());
 
         return redirect()->route('admin.dipa.index')
-            ->with('success', 'Data DIPA berhasil ditambahkan.');
+            ->with('success', 'Data rekanan berhasil ditambahkan.');
     }
 
     public function edit($id)
@@ -48,21 +61,18 @@ class DipaController extends Controller
     {
         $request->validate([
             'produk' => 'required|string|max:255',
+            'nama_perusahaan' => 'required|string|max:255',
             'nama_rekanan' => 'required|string|max:255',
-            'alamat' => 'required|string|max:255',
-            'penanggung_jawab' => 'required|string|max:255'
+            'alamat' => 'required|string',
+            'penanggung_jawab' => 'required|string|max:255',
+            'jabatan_penanggung_jawab' => 'nullable|string|max:255'
         ]);
 
         $dipa = Dipa::findOrFail($id);
-        $dipa->update($request->only([
-            'produk',
-            'nama_rekanan',
-            'alamat',
-            'penanggung_jawab'
-        ]));
+        $dipa->update($request->all());
 
         return redirect()->route('admin.dipa.index')
-            ->with('success', 'Data DIPA berhasil diperbarui.');
+            ->with('success', 'Data rekanan berhasil diperbarui.');
     }
 
     public function destroy($id)
@@ -71,6 +81,6 @@ class DipaController extends Controller
         $dipa->delete();
 
         return redirect()->route('admin.dipa.index')
-            ->with('success', 'Data DIPA berhasil dihapus.');
+            ->with('success', 'Data rekanan berhasil dihapus.');
     }
 }

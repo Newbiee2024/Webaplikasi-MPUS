@@ -12,11 +12,11 @@ class Dipa extends Model
     protected $table = 'dipas';
 
     protected $fillable = [
-        'produk',        // ✅ berubah dari 'nomor_dipa'
-        'nama_rekanan',  // ✅ berubah dari 'tanggal_dipa' 
-        'alamat',        // ✅ berubah dari 'nama_ppk'
-        'penanggung_jawab' // ✅ berubah dari 'nip_ppk'
+        'produk',
+        'nama_perusahaan',  
+        'nama_rekanan',     
+        'alamat',
+        'penanggung_jawab',
+        'jabatan_penanggung_jawab'  
     ];
-
-    // Tidak perlu dates/casts untuk tanggal karena sudah bukan field date
 }

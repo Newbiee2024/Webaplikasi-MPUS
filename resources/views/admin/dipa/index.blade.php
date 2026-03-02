@@ -1,16 +1,16 @@
 @extends('layouts.admin')
 
-@section('title', 'DIPA & PBJ')
+@section('title', 'Daftar Rekanan')
 
 @section('content')
 <div class="container-fluid">
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
             <h3 class="card-title">
-                Data DIPA & PBJ
+                <i class="fas fa-handshake me-2"></i>Daftar Rekanan
             </h3>
             <a href="{{ route('admin.dipa.create') }}" class="btn btn-primary btn-sm">
-                <i class="fas fa-plus me-1"></i>Tambah Data
+                <i class="fas fa-plus me-1"></i>Tambah Rekanan
             </a>
         </div>
         <div class="card-body">
@@ -39,9 +39,9 @@
                     <form action="{{ route('admin.dipa.index') }}" method="GET" class="d-flex gap-2">
                         <div class="input-group">
                             <input type="text" name="search" class="form-control" 
-                                   placeholder="Cari produk, nama rekanan, atau penanggung jawab..." 
+                                   placeholder="Cari produk, perusahaan, rekanan..." 
                                    value="{{ request('search') }}">
-                            <button class="btn btn-outline-secondary" type="submit">
+                            <button class="btn btn-outline-primary" type="submit">
                                 <i class="fas fa-search"></i>
                             </button>
                             @if(request('search'))
@@ -54,16 +54,18 @@
                 </div>
             </div>
 
-            <!-- TABEL DATA DIPA -->
+            <!-- TABEL DATA REKANAN -->
             <div class="table-responsive">
                 <table class="table table-bordered table-striped table-hover">
                     <thead class="table-primary">
                         <tr>
                             <th class="text-center" style="width: 5%">No</th>
-                            <th style="width: 20%">PRODUK</th>
-                            <th style="width: 20%">NAMA REKANAN</th>
-                            <th style="width: 25%">ALAMAT</th>
-                            <th style="width: 20%">PENANGGUNG JAWAB</th>
+                            <th style="width: 10%">PRODUK</th>
+                            <th style="width: 10%">NAMA PERUSAHAAN</th>
+                            <th style="width: 10%">NAMA REKANAN</th>
+                            <th style="width: 10%">JABATAN</th>
+                            <th style="width: 20%">ALAMAT</th>
+                            <th style="width: 10%">PENANGGUNG JAWAB</th>
                             <th class="text-center" style="width: 10%">AKSI</th>
                         </tr>
                     </thead>
@@ -76,8 +78,10 @@
                             <tr>
                                 <td class="text-center">{{ $counter++ }}</td>
                                 <td>{{ $dipa->produk ?? '-' }}</td>
+                                <td>{{ $dipa->nama_perusahaan ?? '-' }}</td>
                                 <td>{{ $dipa->nama_rekanan ?? '-' }}</td>
-                                <td>{{ $dipa->alamat ?? '-' }}</td>
+                                <td>{{ $dipa->jabatan_penanggung_jawab ?? '-' }}</td>
+                                <td>{{ Str::limit($dipa->alamat, 50) ?? '-' }}</td>
                                 <td>{{ $dipa->penanggung_jawab ?? '-' }}</td>
                                 <td>
                                     <div class="btn-group btn-group-sm" role="group">
@@ -99,19 +103,19 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="text-center py-5">
+                                <td colspan="8" class="text-center py-5">
                                     <div class="text-muted">
-                                        <i class="fas fa-database fa-3x mb-3"></i>
-                                        <h5>Tidak ada data DIPA</h5>
+                                        <i class="fas fa-handshake fa-3x mb-3"></i>
+                                        <h5>Tidak ada data rekanan</h5>
                                         @if(request('search'))
                                             <p class="mb-2">Pencarian "{{ request('search') }}" tidak ditemukan</p>
                                             <a href="{{ route('admin.dipa.index') }}" class="btn btn-secondary btn-sm">
                                                 <i class="fas fa-arrow-left me-1"></i>Kembali
                                             </a>
                                         @else
-                                            <p class="mb-2">Belum ada data DIPA yang ditambahkan</p>
+                                            <p class="mb-2">Belum ada data rekanan yang ditambahkan</p>
                                             <a href="{{ route('admin.dipa.create') }}" class="btn btn-primary btn-sm">
-                                                <i class="fas fa-plus me-1"></i>Tambah Data DIPA
+                                                <i class="fas fa-plus me-1"></i>Tambah Rekanan
                                             </a>
                                         @endif
                                     </div>
@@ -130,7 +134,7 @@
                         {{ $dipas->firstItem() }} - 
                         {{ $dipas->lastItem() }} 
                         dari total 
-                        <strong>{{ $dipas->total() }}</strong> data DIPA
+                        <strong>{{ $dipas->total() }}</strong> data rekanan
                     </div>
                     <div>
                         {{ $dipas->appends(request()->query())->links() }}
@@ -153,7 +157,7 @@
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <p>Apakah Anda yakin ingin menghapus data DIPA ini?</p>
+                <p>Apakah Anda yakin ingin menghapus data rekanan ini?</p>
                 <p class="text-danger mb-0"><small>Data yang sudah dihapus tidak dapat dikembalikan.</small></p>
             </div>
             <div class="modal-footer">
@@ -273,39 +277,10 @@
 
     // Fungsi konfirmasi delete dengan modal
     function confirmDelete(id) {
-        // Set action form dengan ID yang sesuai
         var form = document.getElementById('deleteForm');
         form.action = '/admin/dipa/' + id;
-        
-        // Tampilkan modal
         var deleteModal = new bootstrap.Modal(document.getElementById('deleteModal'));
         deleteModal.show();
-    }
-
-    // Fungsi konfirmasi delete dengan confirm dialog (alternatif)
-    function confirmDeleteSimple(id) {
-        if (confirm('Apakah Anda yakin ingin menghapus data DIPA ini? Data yang sudah dihapus tidak dapat dikembalikan.')) {
-            const form = document.createElement('form');
-            form.method = 'POST';
-            form.action = `/admin/dipa/${id}`;
-            form.style.display = 'none';
-            
-            const csrfToken = document.createElement('input');
-            csrfToken.type = 'hidden';
-            csrfToken.name = '_token';
-            csrfToken.value = '{{ csrf_token() }}';
-            
-            const methodInput = document.createElement('input');
-            methodInput.type = 'hidden';
-            methodInput.name = '_method';
-            methodInput.value = 'DELETE';
-            
-            form.appendChild(csrfToken);
-            form.appendChild(methodInput);
-            document.body.appendChild(form);
-            
-            form.submit();
-        }
     }
 
     // Auto hide alert setelah 5 detik

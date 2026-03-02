@@ -212,124 +212,121 @@
             <p>PEMESANAN PULSA</p>
         </div>
         
-        <div class="sidebar-nav-container">
-            <ul class="nav flex-column">
-                <!-- Dashboard Menu -->
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->is('admin/dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">
-                        <i class="fas fa-tachometer-alt"></i> Dashboard
+       <div class="sidebar-nav-container">
+    <ul class="nav flex-column">
+        <!-- Dashboard Menu -->
+        <li class="nav-item">
+            <a class="nav-link {{ request()->is('admin/dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">
+                <i class="fas fa-home"></i> Dashboard
+            </a>
+        </li>
+        
+        <!-- Kelola Pengguna -->
+        <li class="nav-item">
+            <a class="nav-link {{ request()->is('admin/users*') ? 'active' : '' }}" href="{{ route('admin.users.index') }}">
+                <i class="fas fa-user-tie"></i> Kelola Pengguna
+            </a>
+        </li>
+        
+        <!-- DIPA dan PBJ -->
+        <li class="nav-item">
+            <a class="nav-link {{ request()->is('admin/pbj*') ? 'active' : '' }}" href="/admin/pbj">  
+                <i class="fas fa-users-cog"></i> DIPA dan PBJ
+            </a>
+        </li>
+        
+        <!-- Daftar Rekanan -->
+        <li class="nav-item">
+            <a class="nav-link {{ request()->is('admin/dipa*') ? 'active' : '' }}" href="{{ route('admin.dipa.index') }}">
+                <i class="fas fa-handshake"></i> Daftar Rekanan
+            </a>
+        </li>
+        
+        <!-- Master Anggaran Menu -->
+        <li class="nav-item">
+            <a class="nav-link {{ request()->is('admin/master-anggaran*') ? 'active' : '' }}" data-bs-toggle="collapse" href="#collapseAnggaran">
+                <i class="fas fa-file-invoice-dollar"></i> Master Anggaran
+                <i class="fas fa-chevron-down float-end mt-1"></i>
+            </a>
+            <div class="collapse {{ request()->is('admin/master-anggaran*') ? 'show' : '' }}" id="collapseAnggaran">
+                <div class="nav-submenu">
+                    <!-- Program -->
+                    <a class="nav-link {{ request()->is('admin/master-anggaran/program*') ? 'active' : '' }}" 
+                       href="{{ route('admin.master-anggaran.program.index') }}">
+                        <i class="fas fa-list-ol"></i> Program
                     </a>
-                </li>
-                
-                <!-- ✅ KELOLA PENGGUNA (HANYA DATA PENGGUNA SISTEM) -->
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->is('admin/users*') ? 'active' : '' }}" 
-                       href="{{ route('admin.users.index') }}">
-                        <i class="fas fa-user-tie"></i> Kelola Pengguna
+                    <!-- Kegiatan -->
+                    <a class="nav-link {{ request()->is('admin/master-anggaran/kegiatan*') ? 'active' : '' }}" 
+                       href="{{ route('admin.master-anggaran.kegiatan.index') }}">
+                        <i class="fas fa-tasks"></i> Kegiatan
                     </a>
-                </li>
-                
-                
-                <!-- ✅ KELOLA PBJ (BERDIRI SENDIRI - TERPISAH) -->
-<li class="nav-item">
-    <a class="nav-link {{ request()->is('admin/pbj*') ? 'active' : '' }}" 
-       href="/admin/pbj">  {{-- ✅ GANTI INI --}}
-        <i class="fas fa-users-cog"></i> Daftar Rekanan
-    </a>
-</li>
-                
-                <!-- ✅ KELOLA DIPA (BERDIRI SENDIRI - TERPISAH) -->
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->is('admin/dipa*') ? 'active' : '' }}" 
-                       href="{{ route('admin.dipa.index') }}">
-                        <i class="fas fa-file-contract"></i> DIPA & PBJ
+                    <!-- Output -->
+                    <a class="nav-link {{ request()->is('admin/master-anggaran/output*') ? 'active' : '' }}" 
+                       href="{{ route('admin.master-anggaran.output.index') }}">
+                        <i class="fas fa-chart-line"></i> Output
                     </a>
-                </li>
-                
-                <!-- Master Anggaran Menu -->
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->is('admin/master-anggaran*') ? 'active' : '' }}" 
-                       data-bs-toggle="collapse" href="#collapseAnggaran">
-                        <i class="fas fa-file-invoice-dollar"></i> Master Anggaran
-                        <i class="fas fa-chevron-down float-end mt-1"></i>
+                    <!-- Sub Output -->
+                    <a class="nav-link {{ request()->is('admin/master-anggaran/sub-output*') ? 'active' : '' }}" 
+                       href="{{ route('admin.master-anggaran.sub-output.index') }}">
+                        <i class="fas fa-chart-bar"></i> Sub Output
                     </a>
-                    <div class="collapse {{ request()->is('admin/master-anggaran*') ? 'show' : '' }}" id="collapseAnggaran">
-                        <div class="nav-submenu">
-                            <!-- Program -->
-                            <a class="nav-link {{ request()->is('admin/master-anggaran/program*') ? 'active' : '' }}" 
-                               href="{{ route('admin.master-anggaran.program.index') }}">
-                                <i class="fas fa-list-ol"></i> Program
-                            </a>
-                            <!-- Kegiatan -->
-                            <a class="nav-link {{ request()->is('admin/master-anggaran/kegiatan*') ? 'active' : '' }}" 
-                               href="{{ route('admin.master-anggaran.kegiatan.index') }}">
-                                <i class="fas fa-tasks"></i> Kegiatan
-                            </a>
-                            <!-- Output -->
-                            <a class="nav-link {{ request()->is('admin/master-anggaran/output*') ? 'active' : '' }}" 
-                               href="{{ route('admin.master-anggaran.output.index') }}">
-                                <i class="fas fa-chart-line"></i> Output
-                            </a>
-                            <!-- Sub Output -->
-                            <a class="nav-link {{ request()->is('admin/master-anggaran/sub-output*') ? 'active' : '' }}" 
-                               href="{{ route('admin.master-anggaran.sub-output.index') }}">
-                                <i class="fas fa-chart-bar"></i> Sub Output
-                            </a>
-                            <!-- Komponen -->
-                            <a class="nav-link {{ request()->is('admin/master-anggaran/komponen*') ? 'active' : '' }}" 
-                               href="{{ route('admin.master-anggaran.komponen.index') }}">
-                                <i class="fas fa-cubes"></i> Komponen
-                            </a>
-                            <!-- Sub Komponen -->
-                            <a class="nav-link {{ request()->is('admin/master-anggaran/sub-komponen*') ? 'active' : '' }}" 
-                               href="{{ route('admin.master-anggaran.sub-komponen.index') }}">
-                                <i class="fas fa-cube"></i> Sub Komponen
-                            </a>
-                            <!-- Akun -->
-                            <a class="nav-link {{ request()->is('admin/master-anggaran/akun*') ? 'active' : '' }}" 
-                               href="{{ route('admin.master-anggaran.akun.index') }}">
-                                <i class="fas fa-coins"></i> Akun
-                            </a>
-                            <!-- Detil -->
-                            <a class="nav-link {{ request()->is('admin/master-anggaran/detil*') ? 'active' : '' }}" 
-                               href="{{ route('admin.master-anggaran.detil.index') }}">
-                                <i class="fas fa-list-alt"></i> Detil
-                            </a>
-                        </div>
-                    </div>
-                </li>
-                
-                <!-- TEMPLATE MENU - TAMBAHKAN DI SINI -->
-<li class="nav-item">
-    <a class="nav-link {{ request()->is('admin/templates*') ? 'active' : '' }}" 
-       href="{{ route('admin.templates.index') }}">
-        <i class="fas fa-file-excel"></i> Template
-    </a>
-</li>
+                    <!-- Komponen -->
+                    <a class="nav-link {{ request()->is('admin/master-anggaran/komponen*') ? 'active' : '' }}" 
+                       href="{{ route('admin.master-anggaran.komponen.index') }}">
+                        <i class="fas fa-cubes"></i> Komponen
+                    </a>
+                    <!-- Sub Komponen -->
+                    <a class="nav-link {{ request()->is('admin/master-anggaran/sub-komponen*') ? 'active' : '' }}" 
+                       href="{{ route('admin.master-anggaran.sub-komponen.index') }}">
+                        <i class="fas fa-cube"></i> Sub Komponen
+                    </a>
+                    <!-- Akun -->
+                    <a class="nav-link {{ request()->is('admin/master-anggaran/akun*') ? 'active' : '' }}" 
+                       href="{{ route('admin.master-anggaran.akun.index') }}">
+                        <i class="fas fa-coins"></i> Akun
+                    </a>
+                    <!-- Detil -->
+                    <a class="nav-link {{ request()->is('admin/master-anggaran/detil*') ? 'active' : '' }}" 
+                       href="{{ route('admin.master-anggaran.detil.index') }}">
+                        <i class="fas fa-list-alt"></i> Detil
+                    </a>
+                </div>
+            </div>
+        </li>
+        
+        <!-- Template -->
+        <li class="nav-item">
+            <a class="nav-link {{ request()->is('admin/templates*') ? 'active' : '' }}" href="{{ route('admin.templates.index') }}">
+                <i class="fas fa-file-excel"></i> Template
+            </a>
+        </li>
 
-<!-- Menu Daftar Pemesanan -->
-<li class="nav-item {{ request()->routeIs('admin.pemesanan.index') ? 'active' : '' }}">
-    <a class="nav-link" href="{{ route('admin.pemesanan.index') }}">
-        <i class="fas fa-shopping-cart"></i>
-        <span>Pemesanan Baru</span>
-        @php
-            $pendingCount = App\Models\PulsaRequest::where('status', 'diajukan')->count();
-        @endphp
-        @if($pendingCount > 0)
-            <span class="badge bg-warning ms-auto">{{ $pendingCount }}</span>
-        @endif
-    </a>
-</li>
-
-                <!-- Download Menu -->
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->is('admin/download*') ? 'active' : '' }}" 
-                       href="{{ route('admin.download.index') }}">
-                        <i class="fas fa-download"></i> Download
-                    </a>
-                </li>
-            </ul>
-        </div>
+        <!-- Approval -->
+        <li class="nav-item {{ request()->routeIs('admin.pemesanan.index') ? 'active' : '' }}">
+            <a class="nav-link" href="{{ route('admin.pemesanan.index') }}">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Approval</span>
+                @php
+                    $pendingCount = App\Models\PulsaRequest::where('status', 'diajukan')->count();
+                @endphp
+                @if($pendingCount > 0)
+                    <span class="badge bg-warning ms-auto">{{ $pendingCount }}</span>
+                @endif
+            </a>
+        </li>
+        
+        <!-- DOWNLOAD MENU - DIKOMENTARI -->
+        {{-- 
+        <li class="nav-item">
+            <a class="nav-link {{ request()->is('admin/download*') ? 'active' : '' }}" 
+               href="{{ route('admin.download.index') }}">
+                <i class="fas fa-download"></i> Download
+            </a>
+        </li>
+        --}}
+        
+    </ul> <!-- PENTING: Tag penutup ul harus ada -->
+</div> <!-- PENTING: Tag penutup sidebar-nav-container harus ada -->
         
         <!-- Logo BPS di bagian bawah sidebar -->
         <div class="bps-sidebar-logo">

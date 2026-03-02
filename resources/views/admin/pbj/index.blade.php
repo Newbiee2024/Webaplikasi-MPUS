@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
-@section('title', 'Daftar Rekanan')
-@section('page-title', 'Daftar Rekanan')
+@section('title', 'DIPA dan PBJ')
+@section('page-title', 'DIPA dan PBJ')
 
 @section('content')
 <div class="container-fluid">
@@ -15,9 +15,9 @@
     <div class="card">
         <div class="card-header">
             <div class="d-flex justify-content-between align-items-center">
-                <h5 class="card-title mb-0">Daftar Rekanan</h5>
+                <h5 class="card-title mb-0">Daftar DIPA dan PBJ</h5>
                 <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#tambahPbjModal">
-                    <i class="fas fa-plus me-2"></i>Tambah Rekanan
+                    <i class="fas fa-plus me-2"></i>Tambah DIPA
                 </button>
             </div>
         </div>
@@ -29,6 +29,8 @@
                             <th>NO</th>
                             <th>NAMA</th>
                             <th>NIP</th>
+                            <th>NOMOR DIPA</th>
+                            <th>TANGGAL DIPA</th>
                             <th>AKSI</th>
                         </tr>
                     </thead>
@@ -38,6 +40,14 @@
                                 <td>{{ $index + 1 }}</td>
                                 <td>{{ $pbj->name }}</td>
                                 <td>{{ $pbj->nip }}</td>
+                                <td>{{ $pbj->nomor_dipa ?? '-' }}</td>
+                                <td>
+                                    @if($pbj->tanggal_dipa)
+                                        {{ \Carbon\Carbon::parse($pbj->tanggal_dipa)->format('d/m/Y') }}
+                                    @else
+                                        -
+                                    @endif
+                                </td>
                                 <td>
                                     <div class="btn-group btn-group-sm" role="group">
                                         <button type="button" class="btn btn-info" data-bs-toggle="modal" 
@@ -52,7 +62,7 @@
                                     
                                     <!-- Modal Edit -->
                                     <div class="modal fade" id="editPbjModal{{ $pbj->id }}" tabindex="-1">
-                                        <div class="modal-dialog">
+                                        <div class="modal-dialog modal-lg">
                                             <div class="modal-content">
                                                 <form action="{{ route('admin.pbj.update', $pbj->id) }}" method="POST">
                                                     @csrf
@@ -62,15 +72,27 @@
                                                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                                                     </div>
                                                     <div class="modal-body">
-                                                        <div class="mb-3">
-                                                            <label>Nama</label>
-                                                            <input type="text" name="name" class="form-control" 
-                                                                   value="{{ $pbj->name }}" required>
-                                                        </div>
-                                                        <div class="mb-3">
-                                                            <label>NIP</label>
-                                                            <input type="text" name="nip" class="form-control" 
-                                                                   value="{{ $pbj->nip }}" required>
+                                                        <div class="row">
+                                                            <div class="col-md-6 mb-3">
+                                                                <label>Nama <span class="text-danger">*</span></label>
+                                                                <input type="text" name="name" class="form-control" 
+                                                                       value="{{ $pbj->name }}" required>
+                                                            </div>
+                                                            <div class="col-md-6 mb-3">
+                                                                <label>NIP <span class="text-danger">*</span></label>
+                                                                <input type="text" name="nip" class="form-control" 
+                                                                       value="{{ $pbj->nip }}" required>
+                                                            </div>
+                                                            <div class="col-md-6 mb-3">
+                                                                <label>Nomor DIPA</label>
+                                                                <input type="text" name="nomor_dipa" class="form-control" 
+                                                                       value="{{ $pbj->nomor_dipa }}">
+                                                            </div>
+                                                            <div class="col-md-6 mb-3">
+                                                                <label>Tanggal DIPA</label>
+                                                                <input type="date" name="tanggal_dipa" class="form-control" 
+                                                                       value="{{ $pbj->tanggal_dipa ? $pbj->tanggal_dipa->format('Y-m-d') : '' }}">
+                                                            </div>
                                                         </div>
                                                     </div>
                                                     <div class="modal-footer">
@@ -85,7 +107,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="text-center">Tidak ada data rekanan</td>
+                                <td colspan="6" class="text-center">Tidak ada data rekanan</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -97,7 +119,7 @@
 
 <!-- Modal Tambah -->
 <div class="modal fade" id="tambahPbjModal" tabindex="-1">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <form action="{{ route('admin.pbj.store') }}" method="POST">
                 @csrf
@@ -106,13 +128,23 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
-                    <div class="mb-3">
-                        <label>Nama <span class="text-danger">*</span></label>
-                        <input type="text" name="name" class="form-control" required>
-                    </div>
-                    <div class="mb-3">
-                        <label>NIP <span class="text-danger">*</span></label>
-                        <input type="text" name="nip" class="form-control" required>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label>Nama <span class="text-danger">*</span></label>
+                            <input type="text" name="name" class="form-control" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label>NIP <span class="text-danger">*</span></label>
+                            <input type="text" name="nip" class="form-control" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label>Nomor DIPA</label>
+                            <input type="text" name="nomor_dipa" class="form-control">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label>Tanggal DIPA</label>
+                            <input type="date" name="tanggal_dipa" class="form-control">
+                        </div>
                     </div>
                 </div>
                 <div class="modal-footer">

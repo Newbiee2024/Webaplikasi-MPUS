@@ -76,5 +76,4 @@ class MasterOutputController extends Controller
         return redirect()->back()->with('success', 'Status download berhasil diperbarui.');
     }
 
-    // Hapus method getKegiatanByProgram karena tidak digunakan
 }

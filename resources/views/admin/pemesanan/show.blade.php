@@ -39,7 +39,7 @@
                             <p class="fw-bold">{{ $pemesanan->user->name ?? '-' }}</p>
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label class="text-muted">NIP/NIK</label>
+                            <label class="text-muted">NIP</label>
                             <p class="fw-bold">{{ $pemesanan->user->nip ?? '-' }}</p>
                         </div>
                         <div class="col-md-6 mb-3">
@@ -110,14 +110,15 @@
                         </table>
                     </div>
 
-                    @if($pemesanan->dokumen_pendukung)
+                    {{-- HAPUS BAGIAN INI --}}
+                    {{-- @if($pemesanan->dokumen_pendukung)
                     <hr>
                     <h6 class="fw-bold mb-3">Dokumen Pendukung</h6>
                     <a href="{{ asset('storage/' . $pemesanan->dokumen_pendukung) }}" 
                        target="_blank" class="btn btn-outline-primary">
                         <i class="fas fa-download me-2"></i>Download Dokumen
                     </a>
-                    @endif
+                    @endif --}}
                 </div>
             </div>
         </div>
@@ -160,7 +161,7 @@
                                 <option value="">-- Pilih Rekanan --</option>
                                 @foreach($rekanan as $r)
                                 <option value="{{ $r->id }}">
-                                    {{ $r->nama_rekanan }} - {{ $r->produk }}
+                                    {{ $r->nama_perusahaan }} - {{ $r->produk }}
                                 </option>
                                 @endforeach
                             </select>
@@ -174,32 +175,40 @@
             @endif
 
             @if($pemesanan->status == 'disetujui')
-            <!-- Card untuk Download Dokumen -->
-            <div class="card mb-4 border-primary">
-                <div class="card-header bg-primary text-white">
-                    <h5 class="mb-0"><i class="fas fa-download me-2"></i>Download Dokumen</h5>
-                </div>
-                <div class="card-body">
-                    <div class="d-grid gap-2">
-                        <a href="{{ route('admin.pemesanan.download-surat', $pemesanan->id) }}" 
-                           class="btn btn-outline-primary">
-                            <i class="fas fa-file-pdf me-2"></i>Download Surat Pesanan
-                        </a>
-                        <a href="{{ route('admin.pemesanan.download-lampiran', $pemesanan->id) }}" 
-                           class="btn btn-outline-success">
-                            <i class="fas fa-paperclip me-2"></i>Download Lampiran
-                        </a>
-                    </div>
-                    
-                    <hr>
-                    
-                    <h6 class="fw-bold">Informasi Rekanan:</h6>
-                    <p class="mb-1"><strong>{{ $pemesanan->rekanan_nama }}</strong></p>
-                    <p class="mb-1 small">{{ $pemesanan->rekanan_alamat }}</p>
-                    <p class="mb-0 small">PJ: {{ $pemesanan->rekanan_penanggung_jawab }}</p>
-                </div>
-            </div>
+<!-- Card untuk Download Dokumen -->
+<div class="card mb-4 border-primary">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><i class="fas fa-download me-2"></i>Download Dokumen</h5>
+    </div>
+    <div class="card-body">
+        <div class="d-grid gap-2">
+            <a href="{{ route('admin.pemesanan.download-surat-pdf-baru', $pemesanan->id) }}" 
+               class="btn btn-outline-primary">
+                <i class="fas fa-file-pdf me-2"></i>Download Surat Pesanan (PDF)
+            </a>
+            <a href="{{ route('admin.pemesanan.download-surat-word', $pemesanan->id) }}" 
+               class="btn btn-outline-success">
+                <i class="fas fa-file-word me-2"></i>Download Surat Pesanan (WORD)
+            </a>
+            
+            @if($pemesanan->dokumen_pendukung)
+            <a href="{{ route('admin.pemesanan.download-lampiran-dinamis', $pemesanan->id) }}" 
+               class="btn btn-outline-info">
+                <i class="fas fa-paperclip me-2"></i>Download Lampiran
+            </a>
             @endif
+        </div>
+        
+        <hr>
+        
+        <h6 class="fw-bold">Informasi Rekanan:</h6>
+        <p class="mb-1"><strong>{{ $pemesanan->rekanan->nama_perusahaan ?? $pemesanan->rekanan_nama ?? '-' }}</strong></p>
+        <p class="mb-1 small"><strong>Nama Rekanan: {{ $pemesanan->rekanan->nama_rekanan ?? $pemesanan->rekanan_penanggung_jawab ?? '-' }}</strong></p>
+        <p class="mb-1 small">{{ $pemesanan->rekanan->alamat ?? $pemesanan->rekanan_alamat ?? '-' }}</p>
+        <p class="mb-1 small"><strong>Penanggung Jawab: {{ $pemesanan->rekanan->penanggung_jawab ?? $pemesanan->rekanan_penanggung_jawab ?? '-' }}</strong></p>
+    </div>
+</div>
+@endif
 
             @if($pemesanan->status == 'ditolak')
             <!-- Card Informasi Penolakan -->

@@ -185,44 +185,36 @@
                 <!-- Right Column - Upload & Download -->
                 <div class="right-column">
                     <!-- Upload Dokumen -->
-<div class="form-group">
-    <label class="form-label mb-3">Upload Dokumen Pendukung</label>
-    <div class="upload-box" onclick="document.getElementById('dokumen_pendukung').click()">
-        <div class="upload-icon">
-            <i class="fas fa-cloud-upload-alt"></i>
-        </div>
-        <div class="upload-text">
-            Klik untuk upload file
-        </div>
-        <div class="text-muted small">
-            PDF, Excel (xlsx, xls), DOC, DOCX, JPG, PNG (Max 2MB)
-        </div>
-        <input type="file" 
-               name="dokumen_pendukung" 
-               id="dokumen_pendukung" 
-               class="d-none"
-               accept=".pdf,.xlsx,.xls,.doc,.docx,.jpg,.png">  <!-- Tambahkan .xlsx,.xls -->
-        <div id="file-name" class="mt-2 small text-primary"></div>
-    </div>
-</div>
+                    <div class="form-group">
+                        <label class="form-label mb-3">Upload Dokumen Pendukung</label>
+                        <div class="upload-box" onclick="document.getElementById('dokumen_pendukung').click()">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <div class="upload-text">
+                                Klik untuk upload file
+                            </div>
+                            <div class="text-muted small">
+                                Excel (xlsx, xls)
+                            </div>
+                            <input type="file" 
+                                   name="dokumen_pendukung" 
+                                   id="dokumen_pendukung" 
+                                   class="d-none"
+                                   accept=".pdf,.xlsx,.xls,.doc,.docx,.jpg,.png">
+                            <div id="file-name" class="mt-2 small text-primary"></div>
+                        </div>
+                    </div>
 
-                    <!-- Download Template -->
-<div class="template-box">
-    <div class="template-icon">
-        <i class="fas fa-file-excel text-success" style="font-size: 3rem;"></i>
-    </div>
-    <h5 class="mt-3">Download Template Penerima Pulsa</h5>
-    <p class="small text-muted mb-3">Download template Excel untuk daftar penerima pulsa</p>
-    
-    <a href="{{ route('download.template.penerima') }}" class="btn btn-success w-100" id="downloadTemplateBtn">
-        <i class="fas fa-file-excel me-2"></i> Download Template Excel
-    </a>
-    
-    <div class="mt-3 small text-muted">
-        <i class="fas fa-info-circle text-info me-1"></i>
-        Format: Nama Penerima, Nomor Telepon, Keterangan (opsional)
-    </div>
-</div>
+                    <!-- DOWNLOAD TEMPLATE FROM ADMIN -->
+                    <div class="template-section" id="templateSection">
+                        <div class="template-loading text-center py-4">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <p class="mt-2 text-muted">Memuat template tersedia...</p>
+                        </div>
+                    </div>
 
                     <!-- Total Nilai -->
                     <div class="total-box">
@@ -354,20 +346,136 @@
             margin-bottom: 10px;
         }
         
-        /* Download Template Box */
-        .template-box {
-            background: linear-gradient(135deg, #f8f9ff 0%, #eef1ff 100%);
-            border-radius: 8px;
-            padding: 25px;
-            text-align: center;
-            margin-top: 30px;
-            border: 1px solid #e0e7ff;
+        /* Template Section */
+        .template-section {
+            margin: 20px 0;
         }
-        
-        .template-icon {
-            font-size: 2.5rem;
-            color: #764ba2;
+
+        .template-card {
+            background: linear-gradient(135deg, #f8f9ff 0%, #eef1ff 100%);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #e0e7ff;
+            transition: all 0.3s;
+        }
+
+        .template-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .template-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
             margin-bottom: 15px;
+        }
+
+        .template-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .template-title {
+            flex: 1;
+        }
+
+        .template-title h5 {
+            margin: 0;
+            font-weight: 600;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        .template-title small {
+            color: #666;
+            font-size: 0.75rem;
+        }
+
+        .template-description {
+            color: #555;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 8px;
+        }
+
+        .template-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .template-date {
+            color: #666;
+            font-size: 0.75rem;
+        }
+
+        .btn-template-download {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border: none;
+            padding: 6px 15px;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-template-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+            color: white;
+        }
+
+        .template-empty {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px dashed #dee2e6;
+            margin: 20px 0;
+        }
+
+        .template-empty i {
+            font-size: 2.5rem;
+            color: #adb5bd;
+            margin-bottom: 10px;
+        }
+
+        .template-empty h6 {
+            color: #495057;
+            margin-bottom: 5px;
+        }
+
+        .template-empty p {
+            color: #6c757d;
+            margin-bottom: 5px;
+            font-size: 0.85rem;
+        }
+
+        .template-empty small {
+            color: #adb5bd;
+            font-size: 0.75rem;
+        }
+
+        .template-loading {
+            padding: 30px;
         }
         
         /* Total Box */
@@ -393,45 +501,44 @@
         
         /* Action Buttons */
         .action-buttons {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 30px;  /* Kurangi dari 40px */
-    padding-top: 15px;  /* Kurangi dari 20px */
-    border-top: 1px solid #eee;
-}
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
 
-.btn-primary-custom {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    border: none;
-    padding: 8px 25px;  /* ← KECILKAN: dari 12px 35px menjadi 8px 25px */
-    border-radius: 6px;  /* Kecilkan sedikit */
-    color: white;
-    font-weight: 500;    /* Turunkan dari 600 */
-    font-size: 14px;     /* Tambahkan ukuran font */
-    transition: all 0.3s;
-}
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 8px 25px;
+            border-radius: 6px;
+            color: white;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
 
-.btn-secondary-custom {
-    background: #6c757d;
-    border: none;
-    padding: 8px 25px;  /* ← KECILKAN: dari 12px 35px menjadi 8px 25px */
-    border-radius: 6px;
-    color: white;
-    font-weight: 500;
-    font-size: 14px;     /* Tambahkan ukuran font */
-    transition: all 0.3s;
-}
+        .btn-secondary-custom {
+            background: #6c757d;
+            border: none;
+            padding: 8px 25px;
+            border-radius: 6px;
+            color: white;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
 
-/* Hover effect tetap sama */
-.btn-primary-custom:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
-}
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
 
-.btn-secondary-custom:hover {
-    background: #5a6268;
-    color: white;
-}
+        .btn-secondary-custom:hover {
+            background: #5a6268;
+            color: white;
+        }
         
         /* Status Info */
         .status-info {
@@ -454,6 +561,9 @@
     <script>
         $(document).ready(function() {
             console.log('Document ready - Pulsa Request Create');
+            
+            // LOAD TEMPLATE FROM ADMIN
+            loadAdminTemplate();
             
             // PROGRAM -> KEGIATAN
             $('#program_id').change(function() {
@@ -497,7 +607,7 @@
                 }
             });
 
-            // KEGIATAN -> OUTPUT (INI HARUS DI LUAR EVENT PROGRAM)
+            // KEGIATAN -> OUTPUT
             $('#kegiatan_id').change(function() {
                 var kegiatanId = $(this).val();
                 console.log('Kegiatan selected:', kegiatanId);
@@ -737,7 +847,108 @@
                 }
             });
 
-            // FUNGSI-FUNGSI (TEMPATKAN DI SINI, DI LUAR SEMUA EVENT)
+            // FUNGSI LOAD TEMPLATE DARI ADMIN
+            function loadAdminTemplate() {
+                console.log('Loading template from admin...');
+                
+                $.ajax({
+                    url: '/user/templates/latest',
+                    type: 'GET',
+                    dataType: 'json',
+                    timeout: 10000,
+                    success: function(response) {
+                        console.log('Template response:', response);
+                        
+                        if (response.success && response.exists) {
+                            const t = response.template;
+                            let html = `
+                                <div class="template-card">
+                                    <div class="template-header">
+                                        <div class="template-icon">
+                                            <i class="fas fa-file-excel"></i>
+                                        </div>
+                                        <div class="template-title">
+                                            <h5>${t.nama_template}</h5>
+                                            <small>Template Excel Penerima Pulsa</small>
+                                        </div>
+                                    </div>
+                                    
+                                    ${t.deskripsi ? `
+                                        <div class="template-description">
+                                            <i class="fas fa-info-circle me-2 text-info"></i>
+                                            ${t.deskripsi}
+                                        </div>
+                                    ` : ''}
+                                    
+                                    <div class="template-meta">
+                                        <span class="template-date">
+                                            <i class="far fa-calendar-alt me-1"></i>
+                                            Diupload Admin: ${t.created_at}
+                                        </span>
+                                        <a href="${t.download_url}" class="btn-template-download" target="_blank">
+                                            <i class="fas fa-download"></i> Download Template
+                                        </a>
+                                    </div>
+                                </div>
+                            `;
+                            $('#templateSection').html(html);
+                        } else {
+                            let html = `
+                                <div class="template-empty">
+                                    <i class="fas fa-file-excel"></i>
+                                    <h6 class="mt-3">Belum Ada Template</h6>
+                                    <p class="small">Admin belum mengupload template Excel</p>
+                                    <small class="text-muted">
+                                        <i class="fas fa-info-circle me-1"></i>
+                                        Silakan gunakan template default di bawah
+                                    </small>
+                                    <div class="mt-3">
+                                        <a href="{{ route('download.template.penerima') }}" class="btn btn-outline-success btn-sm">
+                                            <i class="fas fa-download me-1"></i> Download Template Default
+                                        </a>
+                                    </div>
+                                </div>
+                            `;
+                            $('#templateSection').html(html);
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('AJAX Error:', status, error);
+                        console.error('Response:', xhr.responseText);
+                        
+                        let errorMessage = 'Terjadi kesalahan';
+                        if (status === 'timeout') {
+                            errorMessage = 'Request timeout';
+                        } else if (xhr.status === 404) {
+                            errorMessage = 'Route tidak ditemukan';
+                        } else if (xhr.status === 500) {
+                            errorMessage = 'Server error';
+                        } else if (xhr.status === 401) {
+                            errorMessage = 'Unauthorized - Silakan login ulang';
+                        }
+                        
+                        let html = `
+                            <div class="template-empty">
+                                <i class="fas fa-exclamation-triangle text-warning"></i>
+                                <h6 class="mt-3">Gagal Memuat Template</h6>
+                                <p class="small text-danger">${errorMessage}</p>
+                                <p class="small text-muted">${error}</p>
+                                <div class="mt-3">
+                                    <a href="{{ route('download.template.penerima') }}" class="btn btn-outline-success btn-sm">
+                                        <i class="fas fa-download me-1"></i> Download Template Default
+                                    </a>
+                                </div>
+                                <button onclick="location.reload()" class="btn btn-outline-primary btn-sm mt-2">
+                                    <i class="fas fa-sync-alt me-1"></i> Refresh Halaman
+                                </button>
+                            </div>
+                        `;
+                        $('#templateSection').html(html);
+                    }
+                });
+            }
+
+            // FUNGSI-FUNGSI LAINNYA
             function resetAllDropdowns() {
                 console.log('Resetting all dropdowns');
                 var dropdowns = [

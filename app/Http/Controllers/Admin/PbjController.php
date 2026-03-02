@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
@@ -36,11 +35,15 @@ class PbjController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'nip' => 'required|string|unique:pbjs,nip',
+            'nomor_dipa' => 'nullable|string|max:255',
+            'tanggal_dipa' => 'nullable|date',
         ]);
         
         Pbj::create([
             'name' => $request->name,
             'nip' => $request->nip,
+            'nomor_dipa' => $request->nomor_dipa,
+            'tanggal_dipa' => $request->tanggal_dipa,
         ]);
         
         return redirect()->route('admin.pbj.index')->with('success', 'PBJ berhasil ditambahkan!');
@@ -61,11 +64,15 @@ class PbjController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'nip' => 'required|string|unique:pbjs,nip,' . $id,
+            'nomor_dipa' => 'nullable|string|max:255',
+            'tanggal_dipa' => 'nullable|date',
         ]);
         
         $pbj->update([
             'name' => $request->name,
             'nip' => $request->nip,
+            'nomor_dipa' => $request->nomor_dipa,
+            'tanggal_dipa' => $request->tanggal_dipa,
         ]);
         
         return redirect()->route('admin.pbj.index')->with('success', 'PBJ berhasil diperbarui!');

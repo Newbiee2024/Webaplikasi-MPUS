@@ -12,7 +12,14 @@ class Pbj extends Model
     protected $fillable = [
         'name',
         'nip',
+        'nomor_dipa',      
+        'tanggal_dipa',   
     ];
 
-    protected $table = 'pbjs'; // PASTIKAN INI
+    protected $table = 'pbjs'; 
+    
+    // Tambahkan ini untuk mengkonversi tanggal_dipa menjadi objek Carbon
+    protected $casts = [
+        'tanggal_dipa' => 'date',
+    ];
 }

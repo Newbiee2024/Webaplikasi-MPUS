@@ -9,7 +9,7 @@ use Maatwebsite\Excel\Facades\Excel;
 class TemplateDownloadController extends Controller
 {
     /**
-     * Download template Excel untuk penerima pulsa
+     * Download template Excel untuk penerima pulsa (STATIC - from Exports)
      */
     public function downloadTemplate()
     {

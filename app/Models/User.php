@@ -22,6 +22,9 @@ class User extends Authenticatable
         'unit_kerja',
         'nomor_hp',
         'role',
+        'avatar',        // Tambahkan ini
+         'alamat',         // Tambahkan ini
+        'nomor_telepon',  // Tambahkan ini
         // HAPUS: 'download_status', // Dihapus karena tidak diperlukan di user
     ];
 

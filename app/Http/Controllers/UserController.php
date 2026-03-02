@@ -14,13 +14,11 @@ class UserController extends Controller
 {
     $user = Auth::user();
     
-    // Ambil data untuk ditampilkan di tabel (5 terbaru)
     $requests = PulsaRequest::where('user_id', $user->id)
         ->latest()
         ->take(5)
         ->get();
     
-    // Ambil SEMUA data user untuk statistik
     $allUserRequests = PulsaRequest::where('user_id', $user->id)->get();
     
     $totalRequests = $allUserRequests->count();
@@ -30,6 +28,7 @@ class UserController extends Controller
     $draftCount = $allUserRequests->where('status', 'draft')->count();
     
     return view('user.dashboard', compact(
+        'user',
         'requests',
         'totalRequests',
         'approvedCount',

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\PulsaRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -30,14 +31,13 @@ class AdminController extends Controller
         $totalUsers = User::count();
         $totalPbj = User::whereIn('role', ['admin', 'user'])->count();
         
-        // PERBAIKAN: Kolom download_status sudah dihapus, jadi hapus variabel ini
-        // atau ganti dengan logika lain jika diperlukan
-        // $activeUsers = User::where('status', 'active')->count();
+        // Hitung jumlah pengajuan yang belum diproses (status diajukan)
+        $pendingRequests = PulsaRequest::where('status', 'diajukan')->count();
         
         // Alternatif: hitung user aktif berdasarkan last login atau lainnya
         $activeUsers = 0; // Atau gunakan logika lain
         
-        return view('admin.dashboard', compact('totalUsers', 'totalPbj', 'activeUsers'));
+        return view('admin.dashboard', compact('totalUsers', 'totalPbj', 'activeUsers', 'pendingRequests'));
     }
     
     public function indexPBJ()
@@ -167,26 +167,8 @@ class AdminController extends Controller
             return response()->json(['error' => 'Akses ditolak. Hanya admin yang dapat mengakses halaman ini.'], 403);
         }
         
-        // PERBAIKAN: Kolom download_status sudah dihapus
-        // Hapus method ini atau ganti dengan logika lain
         
-        // Alternatif 1: Hapus method ini sepenuhnya
-        // return response()->json(['error' => 'Fitur ini tidak tersedia'], 400);
-        
-        // Alternatif 2: Ganti dengan toggle status lain jika ada
-        // Contoh jika ada kolom 'is_active':
-        /*
-        $user = User::findOrFail($id);
-        $user->is_active = !$user->is_active;
-        $user->save();
-        
-        return response()->json([
-            'success' => 'Status berhasil diubah!',
-            'is_active' => $user->is_active
-        ]);
-        */
-        
-        // Untuk saat ini, kita nonaktifkan method ini
+        // Untuk nonaktifkan method
         return response()->json(['error' => 'Fitur ini tidak tersedia'], 400);
     }
 }

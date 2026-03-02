@@ -71,7 +71,6 @@
             padding: 15px 20px;
             text-align: center;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
-            margin-top: auto;
         }
         
         .bps-logo {
@@ -177,8 +176,8 @@
             border-top: 1px solid #dee2e6;
         }
         
-        /* Responsive */
-        @media (max-width: 768px) {
+        /* Responsive - hanya untuk layar sangat kecil */
+        @media (max-width: 576px) {
             .sidebar {
                 width: 100%;
                 position: relative;
@@ -238,19 +237,13 @@
             
             <a href="{{ route('pulsa-requests.create') }}" 
                class="menu-item {{ $currentRoute == 'pulsa-requests.create' ? 'active' : '' }}">
-                <i class="fas fa-plus-circle"></i> Input Pengajuan Pulsa
+                <i class="fas fa-plus-circle"></i> Buat Pengajuan 
             </a>
             
-            <div class="px-3 py-2 text-uppercase small opacity-75 mt-4 mb-2">Menu Lainnya</div>
-            
-            
-            <a href="#" class="menu-item">
-                <i class="fas fa-user-cog"></i> Profil
-            </a>
         </div>
         
         <!-- Tombol Logout -->
-        <form action="{{ route('logout') }}" method="POST" class="mt-auto">
+        <form action="{{ route('logout') }}" method="POST">
             @csrf
             <button type="submit" class="logout-btn">
                 <i class="fas fa-sign-out-alt"></i> Logout
