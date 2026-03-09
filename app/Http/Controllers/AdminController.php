@@ -34,8 +34,8 @@ class AdminController extends Controller
         // Hitung jumlah pengajuan yang belum diproses (status diajukan)
         $pendingRequests = PulsaRequest::where('status', 'diajukan')->count();
         
-        // Alternatif: hitung user aktif berdasarkan last login atau lainnya
-        $activeUsers = 0; // Atau gunakan logika lain
+        // Hitung user aktif dalam 5 menit terakhir
+        $activeUsers = User::where('last_active_at', '>=', now()->subMinutes(5))->count();
         
         return view('admin.dashboard', compact('totalUsers', 'totalPbj', 'activeUsers', 'pendingRequests'));
     }

@@ -226,9 +226,9 @@
             @endphp
             
             <a href="{{ route('user.dashboard') }}" 
-               class="menu-item {{ $currentRoute == 'user.dashboard' ? 'active' : '' }}">
-                <i class="fas fa-tachometer-alt"></i> Dashboard
-            </a>
+   class="menu-item {{ $currentRoute == 'user.dashboard' ? 'active' : '' }}">
+    <i class="fas fa-home"></i> Dashboard
+</a>
             
             <a href="{{ route('pulsa-requests.index') }}" 
                class="menu-item {{ $currentRoute == 'pulsa-requests.index' ? 'active' : '' }}">

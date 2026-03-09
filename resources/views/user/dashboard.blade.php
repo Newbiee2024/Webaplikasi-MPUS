@@ -4,11 +4,10 @@
 
 @section('header')
     <h1 class="h3 mb-2">
-        <i class="fas fa-tachometer-alt text-primary me-2"></i>Dashboard User
+        <i class="fas fa-home text-primary me-2"></i>Dashboard User
     </h1>
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb mb-0">
-            <li class="breadcrumb-item active">Dashboard</li>
         </ol>
     </nav>
 @endsection

@@ -1,7 +1,9 @@
 <?php
+// app/Http/Controllers/AuthController.php
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -39,8 +41,11 @@ class AuthController extends Controller
         if (Auth::attempt($credentials, $request->filled('remember'))) {
             $request->session()->regenerate();
             
-            // Redirect berdasarkan role
+            // Update last_active_at saat login - Cara alternatif
             $user = Auth::user();
+            User::where('id', $user->id)->update(['last_active_at' => now()]);
+            
+            // Redirect berdasarkan role
             if ($user->role === 'admin') {
                 return redirect()->route('admin.dashboard');
             }

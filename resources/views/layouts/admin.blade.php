@@ -304,7 +304,7 @@
         <!-- Approval -->
         <li class="nav-item {{ request()->routeIs('admin.pemesanan.index') ? 'active' : '' }}">
             <a class="nav-link" href="{{ route('admin.pemesanan.index') }}">
-                <i class="fas fa-shopping-cart"></i>
+                <i class="fas fa-user-check"></i>
                 <span>Approval</span>
                 @php
                     $pendingCount = App\Models\PulsaRequest::where('status', 'diajukan')->count();

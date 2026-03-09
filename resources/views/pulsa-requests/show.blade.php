@@ -217,20 +217,7 @@
                 </div>
             </div>
 
-            <!-- Dokumen Pendukung -->
-            @if($pulsaRequest->dokumen_pendukung)
-            <div class="mt-4">
-                <h5>
-                    <i class="fas fa-paperclip me-2 text-primary"></i>Dokumen Pendukung
-                </h5>
-                <div class="info-box">
-                    <a href="{{ asset('storage/' . $pulsaRequest->dokumen_pendukung) }}" 
-                       target="_blank" class="btn btn-outline-primary">
-                        <i class="fas fa-download me-2"></i>Download Dokumen
-                    </a>
-                </div>
-            </div>
-            @endif
+        
 
             <!-- Tombol Aksi -->
 <div class="mt-5 pt-4 border-top">
