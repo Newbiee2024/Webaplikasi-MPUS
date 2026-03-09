@@ -276,7 +276,7 @@
                            id="username" 
                            name="username" 
                            value="{{ old('username') }}" 
-                           placeholder="admin@gmail.com"
+                           placeholder="Masukkan email atau username"
                            required
                            autocomplete="username"
                            autofocus>
@@ -291,7 +291,7 @@
                                class="form-control" 
                                id="password" 
                                name="password" 
-                               placeholder="********"
+                               placeholder="Masukkan password"
                                required
                                autocomplete="current-password">
                         <button type="button" class="password-toggle" id="togglePassword">
@@ -314,23 +314,6 @@
                 </button>
             </form>
             
-            @if(config('app.debug') || config('app.env') === 'local')
-                <div class="login-info">
-                    <h6><i class="fas fa-info-circle me-2"></i>Informasi Login (Testing):</h6>
-                    <ul>
-                        <li>
-                            <strong>Admin:</strong><br>
-                            Username: <code>admin</code> atau <code>admin@mplus.com</code><br>
-                            Password: <code>admin123</code>
-                        </li>
-                        <li class="mt-2">
-                            <strong>User:</strong><br>
-                            Username: <code>fizkyf</code> atau <code>user@mpus.com</code><br>
-                            Password: <code>password123</code>
-                        </li>
-                    </ul>
-                </div>
-            @endif
             
             <div class="copyright">
                 &copy; {{ date('Y') }} BPS Kota Sukabumi - MPUS<br>
