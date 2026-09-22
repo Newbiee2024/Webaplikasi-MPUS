@@ -15,6 +15,12 @@ use Illuminate\Support\Facades\Log;
 
 class MasterDetilController extends Controller
 {
+    // API Method untuk mobile
+public function apiGetByAkun($akunId)
+{
+    $detils = MasterDetil::all();
+    return response()->json($detils);
+}
     public function index()
     {
         $detils = MasterDetil::with(['akun'])->get();
@@ -50,7 +56,7 @@ class MasterDetilController extends Controller
         }
     }
 
-    public function edit($id)
+    public function edit(int $id)
 {
     // Ambil data detil
     $detil = MasterDetil::findOrFail($id);

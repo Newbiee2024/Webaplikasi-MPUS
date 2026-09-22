@@ -4,10 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Traits\CheckUsageInPulsaRequests;
 
 class MasterKegiatan extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes, CheckUsageInPulsaRequests;
 
     protected $table = 'master_kegiatans';
 
@@ -17,6 +19,8 @@ class MasterKegiatan extends Model
         'uraian_kegiatan',
         'is_downloaded'
     ];
+
+    protected $dates = ['deleted_at'];
 
     // Relasi ke Program
     public function program()
@@ -28,5 +32,11 @@ class MasterKegiatan extends Model
     public function outputs()
     {
         return $this->hasMany(MasterOutput::class, 'kegiatan_id');
+    }
+    
+    // Tambahkan method ini
+    public function hasChildData()
+    {
+        return $this->outputs()->count() > 0;
     }
 }

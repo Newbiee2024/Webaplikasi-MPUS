@@ -7,6 +7,13 @@ use Illuminate\Http\Request;
 
 class MasterProgramController extends Controller
 {
+    // API Method untuk mobile
+public function apiIndex()
+{
+    $programs = MasterProgram::all();
+    return response()->json($programs);
+}
+
     public function index()
     {
         $programs = MasterProgram::all();
@@ -32,7 +39,7 @@ class MasterProgramController extends Controller
             ->with('success', 'Program berhasil ditambahkan.');
     }
 
-    public function edit($id)
+    public function edit(int $id)
     {
         $program = MasterProgram::findOrFail($id);
         return view('master-anggaran.program.edit', compact('program'));

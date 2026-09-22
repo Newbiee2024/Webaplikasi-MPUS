@@ -373,4 +373,243 @@ public function userApprove($id)
         $detils = MasterDetil::select('id', 'uraian_detil')->get();
         return response()->json($detils);
     }
+
+    // ============= API METHODS FOR MOBILE =============
+
+    /**
+     * API: Get user's pulsa requests for mobile
+     */
+    public function apiIndex(Request $request)
+    {
+        $user = Auth::user();
+        
+        $pengajuan = PulsaRequest::where('user_id', $user->id)
+            ->with(['program', 'kegiatan', 'output', 'subOutput', 'komponen', 'subKomponen', 'akun', 'detil'])
+            ->orderBy('created_at', 'desc')
+            ->get()
+            ->map(function($item) {
+                return [
+                    'id' => $item->id,
+                    'judul' => $item->judul_pengajuan,
+                    'nomor_surat' => $item->nomor_surat_permintaan,
+                    'status' => $item->status,
+                    'total' => $item->total_nilai,
+                    'created_at' => $item->created_at,
+                    'program' => $item->program ? $item->program->uraian_program : null,
+                    'kegiatan' => $item->kegiatan ? $item->kegiatan->uraian_kegiatan : null,
+                ];
+            });
+        
+        return response()->json([
+            'success' => true,
+            'data' => $pengajuan
+        ]);
+    }
+
+    /**
+ * API: Get single pulsa request detail
+ */
+public function apiShow($id)
+{
+    $user = Auth::user();
+    
+    $pengajuan = PulsaRequest::with([
+        'program', 'kegiatan', 'output', 'subOutput',
+        'komponen', 'subKomponen', 'akun', 'detil', 'user'
+    ])->find($id);
+    
+    if (!$pengajuan) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Data tidak ditemukan'
+        ], 404);
+    }
+    
+    // Pastikan user hanya bisa melihat miliknya sendiri (kecuali admin)
+    if ($user->role !== 'admin' && $pengajuan->user_id !== $user->id) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Unauthorized'
+        ], 403);
+    }
+    
+    return response()->json([
+        'success' => true,
+        'data' => $pengajuan
+    ]);
+}
+
+    /**
+     * API: Store new pulsa request
+     */
+    public function apiStore(Request $request)
+    {
+        $validated = $request->validate([
+            'judul' => 'required|string',
+            'nomor_surat' => 'nullable|string',
+            'program_id' => 'nullable|exists:master_programs,id',
+            'kegiatan_id' => 'nullable|exists:master_kegiatans,id',
+            'output_id' => 'nullable|exists:master_outputs,id',
+            'sub_output_id' => 'nullable|exists:master_sub_outputs,id',
+            'komponen_id' => 'nullable|exists:master_komponens,id',
+            'sub_komponen_id' => 'nullable|exists:master_sub_komponens,id',
+            'akun_id' => 'nullable|exists:master_akuns,id',
+            'detil_id' => 'nullable|exists:master_detils,id',
+            'jumlah_nomor' => 'required|integer|min:1',
+            'nilai_per_nomor' => 'required|numeric|min:0',
+        ]);
+        
+        $pengajuan = PulsaRequest::create([
+            'user_id' => Auth::id(),
+            'judul_pengajuan' => $request->judul,
+            'nomor_surat_permintaan' => $request->nomor_surat,
+            'program_id' => $request->program_id,
+            'kegiatan_id' => $request->kegiatan_id,
+            'output_id' => $request->output_id,
+            'sub_output_id' => $request->sub_output_id,
+            'komponen_id' => $request->komponen_id,
+            'sub_komponen_id' => $request->sub_komponen_id,
+            'akun_id' => $request->akun_id,
+            'detil_id' => $request->detil_id,
+            'jumlah_nomor' => $request->jumlah_nomor,
+            'nilai_per_nomor' => $request->nilai_per_nomor,
+            'total_nilai' => $request->jumlah_nomor * $request->nilai_per_nomor,
+            'status' => 'draft',
+        ]);
+        
+        return response()->json([
+            'success' => true,
+            'message' => 'Pengajuan berhasil disimpan',
+            'data' => $pengajuan
+        ], 201);
+    }
+
+    /**
+     * API: Update pulsa request (only draft)
+     */
+    public function apiUpdate(Request $request, $id)
+    {
+        $pengajuan = PulsaRequest::findOrFail($id);
+        
+        if ($pengajuan->user_id != Auth::id()) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized'], 403);
+        }
+        
+        if ($pengajuan->status != 'draft') {
+            return response()->json(['success' => false, 'message' => 'Tidak dapat diedit'], 400);
+        }
+        
+        $pengajuan->update([
+            'judul_pengajuan' => $request->judul ?? $pengajuan->judul_pengajuan,
+            'nomor_surat_permintaan' => $request->nomor_surat ?? $pengajuan->nomor_surat_permintaan,
+            'program_id' => $request->program_id ?? $pengajuan->program_id,
+            'kegiatan_id' => $request->kegiatan_id ?? $pengajuan->kegiatan_id,
+            'output_id' => $request->output_id ?? $pengajuan->output_id,
+            'sub_output_id' => $request->sub_output_id ?? $pengajuan->sub_output_id,
+            'komponen_id' => $request->komponen_id ?? $pengajuan->komponen_id,
+            'sub_komponen_id' => $request->sub_komponen_id ?? $pengajuan->sub_komponen_id,
+            'akun_id' => $request->akun_id ?? $pengajuan->akun_id,
+            'detil_id' => $request->detil_id ?? $pengajuan->detil_id,
+            'jumlah_nomor' => $request->jumlah_nomor ?? $pengajuan->jumlah_nomor,
+            'nilai_per_nomor' => $request->nilai_per_nomor ?? $pengajuan->nilai_per_nomor,
+            'total_nilai' => ($request->jumlah_nomor ?? $pengajuan->jumlah_nomor) * ($request->nilai_per_nomor ?? $pengajuan->nilai_per_nomor),
+        ]);
+        
+        return response()->json([
+            'success' => true,
+            'message' => 'Pengajuan berhasil diupdate'
+        ]);
+    }
+
+    /**
+     * API: Delete pulsa request (only draft)
+     */
+    public function apiDestroy($id)
+    {
+        $pengajuan = PulsaRequest::findOrFail($id);
+        
+        if ($pengajuan->user_id != Auth::id()) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized'], 403);
+        }
+        
+        if ($pengajuan->status != 'draft') {
+            return response()->json(['success' => false, 'message' => 'Tidak dapat dihapus'], 400);
+        }
+        
+        $pengajuan->delete();
+        
+        return response()->json([
+            'success' => true,
+            'message' => 'Pengajuan berhasil dihapus'
+        ]);
+    }
+
+    /**
+     * API: Submit pengajuan (draft -> diajukan)
+     */
+    public function apiSubmit($id)
+    {
+        $pengajuan = PulsaRequest::findOrFail($id);
+        
+        if ($pengajuan->user_id != Auth::id()) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized'], 403);
+        }
+        
+        if ($pengajuan->status != 'draft') {
+            return response()->json(['success' => false, 'message' => 'Sudah diajukan'], 400);
+        }
+        
+        $pengajuan->update(['status' => 'diajukan']);
+        
+        return response()->json([
+            'success' => true,
+            'message' => 'Pengajuan berhasil diajukan'
+        ]);
+    }
+
+    /**
+     * API: Get dashboard stats
+     */
+    public function apiDashboardStats()
+    {
+        $user = Auth::user();
+        
+        $stats = [
+            'total' => PulsaRequest::where('user_id', $user->id)->count(),
+            'diajukan' => PulsaRequest::where('user_id', $user->id)->where('status', 'diajukan')->count(),
+            'disetujui' => PulsaRequest::where('user_id', $user->id)->where('status', 'disetujui')->count(),
+            'ditolak' => PulsaRequest::where('user_id', $user->id)->where('status', 'ditolak')->count(),
+            'draft' => PulsaRequest::where('user_id', $user->id)->where('status', 'draft')->count(),
+        ];
+        
+        return response()->json($stats);
+    }
+    /**
+ * API: Upload dokumen pendukung (template Excel)
+ */
+public function apiUploadDokumen(Request $request)
+{
+    try {
+        $request->validate([
+            'dokumen' => 'required|file|mimes:xlsx,xls,csv|max:5120',
+        ]);
+        
+        $file = $request->file('dokumen');
+        $fileName = time() . '_' . $file->getClientOriginalName();
+        $filePath = $file->storeAs('dokumen-pendukung', $fileName, 'public');
+        
+        return response()->json([
+            'success' => true,
+            'message' => 'File berhasil diupload',
+            'path' => $filePath
+        ], 200);
+        
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Gagal upload file: ' . $e->getMessage()
+        ], 500);
+    }
+}
+
 }

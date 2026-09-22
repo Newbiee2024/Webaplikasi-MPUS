@@ -7,6 +7,12 @@ use Illuminate\Http\Request;
 
 class MasterKomponenController extends Controller
 {
+    // API Method untuk mobile
+public function apiGetBySubOutput($subOutputId)
+{
+    $komponens = MasterKomponen::all();
+    return response()->json($komponens);
+}
     public function index()
     {
         $komponens = MasterKomponen::all();
@@ -32,7 +38,7 @@ class MasterKomponenController extends Controller
             ->with('success', 'Komponen berhasil ditambahkan.');
     }
 
-    public function edit($id)
+    public function edit(int $id)
     {
         $komponen = MasterKomponen::findOrFail($id);
         return view('master-anggaran.komponen.edit', compact('komponen'));

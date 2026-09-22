@@ -7,6 +7,12 @@ use Illuminate\Http\Request;
 
 class MasterAkunController extends Controller
 {
+    // API Method untuk mobile
+public function apiGetBySubKomponen($subKomponenId)
+{
+    $akuns = MasterAkun::all();
+    return response()->json($akuns);
+}
     public function index()
     {
         $akuns = MasterAkun::all(); // Hapus with('subKomponen')
@@ -36,7 +42,7 @@ class MasterAkunController extends Controller
             ->with('success', 'Akun berhasil ditambahkan.');
     }
 
-    public function edit($id)
+    public function edit(int $id)
     {
         $akun = MasterAkun::findOrFail($id);
         // Hapus pengambilan data subKomponen

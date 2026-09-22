@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\UserController;
-use App\Http\Controllers\DipaController; 
+use App\Http\Controllers\DipaController;
 use App\Http\Controllers\MasterProgramController;
 use App\Http\Controllers\MasterKegiatanController;
 use App\Http\Controllers\MasterOutputController;
@@ -56,10 +56,6 @@ Route::get('/admin/pemesanan/history', [PemesananController::class, 'history'])-
 Route::middleware(['auth'])->get('/download-template-penerima', [App\Http\Controllers\TemplateDownloadController::class, 'downloadTemplate'])
     ->name('download.template.penerima');
 
-// Route untuk download template penerima pulsa (untuk user)
-Route::middleware(['auth'])->get('/download-template-penerima', [App\Http\Controllers\TemplateDownloadController::class, 'downloadTemplate'])
-    ->name('download.template.penerima');
-
 // ===== ROUTES UNTUK USER TEMPLATE =====
 Route::middleware(['auth'])->prefix('user/templates')->name('user.templates.')->group(function () {
     Route::get('/', [UserTemplateController::class, 'index'])->name('index');
@@ -79,7 +75,7 @@ Route::middleware(['auth'])->prefix('pulsa-requests')->name('pulsa-requests.')->
     // Approval routes
     Route::put('/{id}/user-approve', [PulsaRequestController::class, 'userApprove'])->name('user.approve');
     
-    // AJAX routes untuk cascade dropdown - TAMBAHKAN NAME DI SINI
+    // AJAX routes untuk cascade dropdown
     Route::get('/get-kegiatan/{programId}', [PulsaRequestController::class, 'getKegiatanByProgram'])->name('get-kegiatan');
     Route::get('/get-output/{kegiatanId}', [PulsaRequestController::class, 'getOutputByKegiatan'])->name('get-output');
     Route::get('/get-sub-output/{outputId}', [PulsaRequestController::class, 'getSubOutputByOutput'])->name('get-sub-output');
@@ -131,7 +127,7 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
         Route::post('/{id}/toggle-status', [DownloadController::class, 'toggleStatus'])->name('toggle-status');
     });
     
-    // TEMPLATE Routes - DITEMPATKAN DI SINI (di dalam group admin)
+    // TEMPLATE Routes
     Route::prefix('templates')->name('templates.')->group(function () {
         Route::get('/', [TemplateController::class, 'index'])->name('index');
         Route::get('/create', [TemplateController::class, 'create'])->name('create');
@@ -143,29 +139,28 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     });
     
     // Download Surat Pesanan Word
-Route::get('/pemesanan/{id}/download-surat-word', [App\Http\Controllers\Admin\DownloadSuratWordController::class, 'download'])
-    ->name('pemesanan.download-surat-word');
+    Route::get('/pemesanan/{id}/download-surat-word', [App\Http\Controllers\Admin\DownloadSuratWordController::class, 'download'])
+        ->name('pemesanan.download-surat-word');
 
     // Download Lampiran dengan nama dinamis
-Route::get('/pemesanan/{id}/download-lampiran-dinamis', [App\Http\Controllers\Admin\DownloadLampiranController::class, 'download'])
-    ->name('pemesanan.download-lampiran-dinamis');
+    Route::get('/pemesanan/{id}/download-lampiran-dinamis', [App\Http\Controllers\Admin\DownloadLampiranController::class, 'download'])
+        ->name('pemesanan.download-lampiran-dinamis');
     
     // Download Surat Pesanan PDF dengan desain baru
-Route::get('/pemesanan/{id}/download-surat-pdf-baru', [App\Http\Controllers\Admin\DownloadSuratPdfBaruController::class, 'download'])
-    ->name('pemesanan.download-surat-pdf-baru');
+    Route::get('/pemesanan/{id}/download-surat-pdf-baru', [App\Http\Controllers\Admin\DownloadSuratPdfBaruController::class, 'download'])
+        ->name('pemesanan.download-surat-pdf-baru');
 
     // Daftar Pemesanan
-Route::prefix('pemesanan')->name('pemesanan.')->group(function () {
-    Route::get('/', [PemesananController::class, 'index'])->name('index');
-    Route::get('/history', [PemesananController::class, 'history'])->name('history');
-    Route::get('/history-data', [PemesananController::class, 'historyData'])->name('history-data');
-    Route::get('/{id}', [PemesananController::class, 'show'])->name('show');
-    Route::post('/{id}/reject', [PemesananController::class, 'reject'])->name('reject');
-    Route::post('/{id}/approve', [PemesananController::class, 'approve'])->name('approve');
-    Route::get('/{id}/download-surat', [PemesananController::class, 'downloadSurat'])->name('download-surat');
-    Route::get('/{id}/download-lampiran', [PemesananController::class, 'downloadLampiran'])->name('download-lampiran');
-});
-
+    Route::prefix('pemesanan')->name('pemesanan.')->group(function () {
+        Route::get('/', [PemesananController::class, 'index'])->name('index');
+        Route::get('/history', [PemesananController::class, 'history'])->name('history');
+        Route::get('/history-data', [PemesananController::class, 'historyData'])->name('history-data');
+        Route::get('/{id}', [PemesananController::class, 'show'])->name('show');
+        Route::post('/{id}/reject', [PemesananController::class, 'reject'])->name('reject');
+        Route::post('/{id}/approve', [PemesananController::class, 'approve'])->name('approve');
+        Route::get('/{id}/download-surat', [PemesananController::class, 'downloadSurat'])->name('download-surat');
+        Route::get('/{id}/download-lampiran', [PemesananController::class, 'downloadLampiran'])->name('download-lampiran');
+    });
 
     // Master Anggaran Routes
     Route::prefix('master-anggaran')->name('master-anggaran.')->group(function () {
@@ -243,5 +238,49 @@ Route::prefix('pemesanan')->name('pemesanan.')->group(function () {
         Route::get('/detil/get-komponen/{subOutputId}', [MasterDetilController::class, 'getKomponenBySubOutput'])->name('detil.get-komponen');
         Route::get('/detil/get-sub-komponen/{komponenId}', [MasterDetilController::class, 'getSubKomponenByKomponen'])->name('detil.get-sub-komponen');
         Route::get('/detil/get-akun/{subKomponenId}', [MasterDetilController::class, 'getAkunBySubKomponen'])->name('detil.get-akun');
+    });
+});
+
+Route::prefix('api')->group(function () {
+    Route::get('/pengajuan/{id}', [App\Http\Controllers\PulsaRequestController::class, 'apiShow']);
+});
+
+// ============= API ROUTES (MOBILE) =============
+Route::prefix('api')->withoutMiddleware([\App\Http\Middleware\VerifyCsrfToken::class])->group(function () {
+    // Test endpoint
+    Route::get('/test', function() {
+        return response()->json([
+            'success' => true,
+            'message' => 'API is working!',
+            'timestamp' => now()->toDateTimeString()
+        ]);
+    });
+
+    // Login endpoint (tanpa CSRF)
+    Route::post('/login', [App\Http\Controllers\AuthController::class, 'apiLogin']);
+
+    // Logout (dengan auth)
+    Route::post('/logout', [App\Http\Controllers\AuthController::class, 'apiLogout'])->middleware('auth');
+
+    // Master Data endpoints
+    Route::get('/programs', [App\Http\Controllers\MasterProgramController::class, 'apiIndex']);
+    Route::get('/kegiatans/{programId}', [App\Http\Controllers\MasterKegiatanController::class, 'apiGetByProgram']);
+    Route::get('/outputs/{kegiatanId}', [App\Http\Controllers\MasterOutputController::class, 'apiGetByKegiatan']);
+    Route::get('/sub-outputs/{outputId}', [App\Http\Controllers\MasterSubOutputController::class, 'apiGetByOutput']);
+    Route::get('/komponens/{subOutputId}', [App\Http\Controllers\MasterKomponenController::class, 'apiGetBySubOutput']);
+    Route::get('/sub-komponens/{komponenId}', [App\Http\Controllers\MasterSubKomponenController::class, 'apiGetByKomponen']);
+    Route::get('/akuns/{subKomponenId}', [App\Http\Controllers\MasterAkunController::class, 'apiGetBySubKomponen']);
+    Route::get('/detils/{akunId}', [App\Http\Controllers\MasterDetilController::class, 'apiGetByAkun']);
+
+    // Pengajuan routes (dengan auth)
+    Route::middleware('auth')->group(function () {
+        Route::get('/user', [App\Http\Controllers\AuthController::class, 'getUser']);
+        Route::get('/dashboard/stats', [App\Http\Controllers\PulsaRequestController::class, 'apiDashboardStats']);
+        Route::get('/pengajuan', [App\Http\Controllers\PulsaRequestController::class, 'apiIndex']);           // LIST
+        Route::get('/pengajuan/{id}', [App\Http\Controllers\PulsaRequestController::class, 'apiShow']);        // DETAIL
+        Route::post('/pengajuan', [App\Http\Controllers\PulsaRequestController::class, 'apiStore']);           // CREATE
+        Route::put('/pengajuan/{id}', [App\Http\Controllers\PulsaRequestController::class, 'apiUpdate']);      // UPDATE
+        Route::delete('/pengajuan/{id}', [App\Http\Controllers\PulsaRequestController::class, 'apiDestroy']);  // DELETE
+        Route::post('/pengajuan/{id}/submit', [App\Http\Controllers\PulsaRequestController::class, 'apiSubmit']); // SUBMIT
     });
 });

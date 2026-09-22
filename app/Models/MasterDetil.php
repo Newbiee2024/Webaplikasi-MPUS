@@ -4,23 +4,33 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Traits\CheckUsageInPulsaRequests;
 
 class MasterDetil extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes, CheckUsageInPulsaRequests;
 
     protected $fillable = [
         'akun_id',
         'uraian_detil'
     ];
 
+    protected $dates = ['deleted_at'];
+
     // Relasi dengan Akun
     public function akun()
     {
         return $this->belongsTo(MasterAkun::class, 'akun_id');
     }
+    
+    // Detil tidak memiliki child, jadi return false
+    public function hasChildData()
+    {
+        return false;
+    }
 
-    // Relasi hirarki ke atas
+    // Relasi hirarki ke atas (tetap dipertahankan)
     public function getHierarchyAttribute()
     {
         $akun = $this->akun;

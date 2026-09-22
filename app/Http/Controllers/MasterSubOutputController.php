@@ -7,6 +7,12 @@ use Illuminate\Http\Request;
 
 class MasterSubOutputController extends Controller
 {
+    // API Method untuk mobile
+public function apiGetByOutput($outputId)
+{
+    $subOutputs = MasterSubOutput::all();
+    return response()->json($subOutputs);
+}
     public function index()
     {
         $subOutputs = MasterSubOutput::all();
@@ -36,7 +42,7 @@ class MasterSubOutputController extends Controller
             ->with('success', 'Sub Output berhasil ditambahkan.');
     }
 
-    public function edit($id)
+    public function edit(int $id)
     {
         $subOutput = MasterSubOutput::findOrFail($id);
         return view('master-anggaran.sub-output.edit', compact('subOutput'));

@@ -7,10 +7,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;  // ← TAMBAHKAN INI
 
 class User extends Authenticatable
 {
-    use HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable;  // ← TAMBAHKAN HasApiTokens
 
     protected $fillable = [
         'name',
@@ -22,10 +23,9 @@ class User extends Authenticatable
         'unit_kerja',
         'nomor_hp',
         'role',
-        'avatar',        // Tambahkan ini
-         'alamat',         // Tambahkan ini
-        'nomor_telepon',  // Tambahkan ini
-        // HAPUS: 'download_status', // Dihapus karena tidak diperlukan di user
+        'avatar',
+        'alamat',
+        'nomor_telepon',
     ];
 
     protected $hidden = [
@@ -36,7 +36,6 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
-        // HAPUS: 'download_status' => 'boolean',
     ];
 
     public function roles(): BelongsToMany

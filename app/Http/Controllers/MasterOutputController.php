@@ -8,6 +8,13 @@ use Illuminate\Validation\Rule;
 
 class MasterOutputController extends Controller
 {
+
+// API Method untuk mobile
+public function apiGetByKegiatan($kegiatanId)
+{
+    $outputs = MasterOutput::all();
+    return response()->json($outputs);
+}
     public function index()
     {
         // Hapus with(['kegiatan.program']) karena tidak perlu lagi
@@ -34,7 +41,7 @@ class MasterOutputController extends Controller
             ->with('success', 'Output berhasil ditambahkan.');
     }
 
-    public function edit($id)
+    public function edit(int $id)
     {
         $output = MasterOutput::findOrFail($id);
         // Hapus $programs dan $kegiatans

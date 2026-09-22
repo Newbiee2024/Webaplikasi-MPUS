@@ -1,0 +1,1205 @@
+{
+  "info": {
+    "name": "Aplikasi Pulsa MPUS",
+    "description": "Collection for MPUS (Sistem Pemesanan Pulsa) - BPS Kota Sukabumi",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://aplikasi-pulsa.test",
+      "type": "string"
+    },
+    {
+      "key": "csrf_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "user_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "pulsa_request_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "program_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "kegiatan_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "output_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "sub_output_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "komponen_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "sub_komponen_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "akun_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "detil_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "pemesanan_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "dipa_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "pbj_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "template_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "download_id",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Auth",
+      "item": [
+        {
+          "name": "01. Get CSRF Token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/login",
+              "host": ["{{base_url}}"],
+              "path": ["login"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Ambil CSRF token dari response HTML",
+                  "const html = pm.response.text();",
+                  "const tokenMatch = html.match(/name=\"_token\" value=\"([^\"]+)\"/);",
+                  "",
+                  "if (tokenMatch) {",
+                  "    const csrfToken = tokenMatch[1];",
+                  "    pm.collectionVariables.set(\"csrf_token\", csrfToken);",
+                  "    console.log(\"✅ CSRF Token:\", csrfToken);",
+                  "} else {",
+                  "    console.log(\"❌ Token tidak ditemukan\");",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "02. Login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_token",
+                  "value": "{{csrf_token}}",
+                  "type": "text"
+                },
+                {
+                  "key": "username",
+                  "value": "admin@mplus.com",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "admin123",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/login",
+              "host": ["{{base_url}}"],
+              "path": ["login"]
+            }
+          }
+        },
+        {
+          "name": "03. Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_token",
+                  "value": "{{csrf_token}}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/logout",
+              "host": ["{{base_url}}"],
+              "path": ["logout"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Dashboard",
+      "item": [
+        {
+          "name": "01. User Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dashboard",
+              "host": ["{{base_url}}"],
+              "path": ["dashboard"]
+            }
+          }
+        },
+        {
+          "name": "02. Admin Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/dashboard",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "dashboard"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Pulsa Requests",
+      "item": [
+        {
+          "name": "01. Get All Pulsa Requests",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/pulsa-requests",
+              "host": ["{{base_url}}"],
+              "path": ["pulsa-requests"]
+            }
+          }
+        },
+        {
+          "name": "02. Get Detail Pulsa Request",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/pulsa-requests/{{pulsa_request_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["pulsa-requests", "{{pulsa_request_id}}"]
+            }
+          }
+        },
+        {
+          "name": "03. Create Pulsa Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+                { "key": "nomor_surat", "value": "001/PULSA/II/2026", "type": "text" },
+                { "key": "tanggal_surat", "value": "2026-02-19", "type": "text" },
+                { "key": "program_id", "value": "{{program_id}}", "type": "text" },
+                { "key": "kegiatan_id", "value": "{{kegiatan_id}}", "type": "text" },
+                { "key": "output_id", "value": "{{output_id}}", "type": "text" },
+                { "key": "sub_output_id", "value": "{{sub_output_id}}", "type": "text" },
+                { "key": "komponen_id", "value": "{{komponen_id}}", "type": "text" },
+                { "key": "sub_komponen_id", "value": "{{sub_komponen_id}}", "type": "text" },
+                { "key": "akun_id", "value": "{{akun_id}}", "type": "text" },
+                { "key": "detil_id", "value": "{{detil_id}}", "type": "text" },
+                { "key": "penerima", "value": "PT. Telkom Indonesia", "type": "text" },
+                { "key": "nilai", "value": "5000000", "type": "text" },
+                { "key": "keterangan", "value": "Pembelian pulsa untuk keperluan dinas", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/pulsa-requests",
+              "host": ["{{base_url}}"],
+              "path": ["pulsa-requests"]
+            }
+          }
+        },
+        {
+          "name": "04. Update Pulsa Request",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+                { "key": "_method", "value": "PUT", "type": "text" },
+                { "key": "nomor_surat", "value": "001/PULSA/II/2026 - UPDATED", "type": "text" },
+                { "key": "nilai", "value": "6000000", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/pulsa-requests/{{pulsa_request_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["pulsa-requests", "{{pulsa_request_id}}"]
+            }
+          }
+        },
+        {
+          "name": "05. Delete Pulsa Request",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+                { "key": "_method", "value": "DELETE", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/pulsa-requests/{{pulsa_request_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["pulsa-requests", "{{pulsa_request_id}}"]
+            }
+          }
+        },
+        {
+          "name": "06. User Approve Pulsa Request",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+                { "key": "_method", "value": "PUT", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/pulsa-requests/{{pulsa_request_id}}/user-approve",
+              "host": ["{{base_url}}"],
+              "path": ["pulsa-requests", "{{pulsa_request_id}}", "user-approve"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Pulsa Requests - Cascade Dropdown",
+      "item": [
+        {
+          "name": "01. Get Kegiatan by Program",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/pulsa-requests/get-kegiatan/{{program_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["pulsa-requests", "get-kegiatan", "{{program_id}}"]
+            }
+          }
+        },
+        {
+          "name": "02. Get Output by Kegiatan",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/pulsa-requests/get-output/{{kegiatan_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["pulsa-requests", "get-output", "{{kegiatan_id}}"]
+            }
+          }
+        },
+        {
+          "name": "03. Get Sub Output by Output",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/pulsa-requests/get-sub-output/{{output_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["pulsa-requests", "get-sub-output", "{{output_id}}"]
+            }
+          }
+        },
+        {
+          "name": "04. Get Komponen by Sub Output",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/pulsa-requests/get-komponen/{{sub_output_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["pulsa-requests", "get-komponen", "{{sub_output_id}}"]
+            }
+          }
+        },
+        {
+          "name": "05. Get Sub Komponen by Komponen",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/pulsa-requests/get-sub-komponen/{{komponen_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["pulsa-requests", "get-sub-komponen", "{{komponen_id}}"]
+            }
+          }
+        },
+        {
+          "name": "06. Get Akun by Sub Komponen",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/pulsa-requests/get-akun/{{sub_komponen_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["pulsa-requests", "get-akun", "{{sub_komponen_id}}"]
+            }
+          }
+        },
+        {
+          "name": "07. Get Detil by Akun",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/pulsa-requests/get-detil/{{akun_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["pulsa-requests", "get-detil", "{{akun_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Admin - Users",
+      "item": [
+        {
+          "name": "01. Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/users",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "users"]
+            }
+          }
+        },
+        {
+          "name": "02. Create User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+                { "key": "name", "value": "Test User", "type": "text" },
+                { "key": "email", "value": "test@bps.go.id", "type": "text" },
+                { "key": "password", "value": "password123", "type": "text" },
+                { "key": "role", "value": "user", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/users",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "users"]
+            }
+          }
+        },
+        {
+          "name": "03. Update User",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+                { "key": "_method", "value": "PUT", "type": "text" },
+                { "key": "name", "value": "Test User Updated", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/users/{{user_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "users", "{{user_id}}"]
+            }
+          }
+        },
+        {
+          "name": "04. Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+                { "key": "_method", "value": "DELETE", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/users/{{user_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "users", "{{user_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Admin - PBJ",
+      "item": [
+        {
+          "name": "01. Get All PBJ",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/pbj",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "pbj"]
+            }
+          }
+        },
+        {
+          "name": "02. Create PBJ",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+                { "key": "nama_pbj", "value": "Test PBJ", "type": "text" },
+                { "key": "keterangan", "value": "Keterangan test PBJ", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/pbj",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "pbj"]
+            }
+          }
+        },
+        {
+          "name": "03. Update PBJ",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+                { "key": "_method", "value": "PUT", "type": "text" },
+                { "key": "nama_pbj", "value": "Test PBJ Updated", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/pbj/{{pbj_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "pbj", "{{pbj_id}}"]
+            }
+          }
+        },
+        {
+          "name": "04. Delete PBJ",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+                { "key": "_method", "value": "DELETE", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/pbj/{{pbj_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "pbj", "{{pbj_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Admin - DIPA",
+      "item": [
+        {
+          "name": "01. Get All DIPA",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/dipa",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "dipa"]
+            }
+          }
+        },
+        {
+          "name": "02. Create DIPA",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+                { "key": "nomor_dipa", "value": "DIPA-001/2026", "type": "text" },
+                { "key": "tahun", "value": "2026", "type": "text" },
+                { "key": "nilai", "value": "100000000", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/dipa",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "dipa"]
+            }
+          }
+        },
+        {
+          "name": "03. Update DIPA",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+                { "key": "_method", "value": "PUT", "type": "text" },
+                { "key": "nilai", "value": "150000000", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/dipa/{{dipa_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "dipa", "{{dipa_id}}"]
+            }
+          }
+        },
+        {
+          "name": "04. Delete DIPA",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+                { "key": "_method", "value": "DELETE", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/dipa/{{dipa_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "dipa", "{{dipa_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Admin - Pemesanan",
+      "item": [
+        {
+          "name": "01. Get All Pemesanan",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/pemesanan",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "pemesanan"]
+            }
+          }
+        },
+        {
+          "name": "02. Get Pemesanan History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/pemesanan/history",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "pemesanan", "history"]
+            }
+          }
+        },
+        {
+          "name": "03. Get Detail Pemesanan",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/pemesanan/{{pemesanan_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "pemesanan", "{{pemesanan_id}}"]
+            }
+          }
+        },
+        {
+          "name": "04. Approve Pemesanan",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/pemesanan/{{pemesanan_id}}/approve",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "pemesanan", "{{pemesanan_id}}", "approve"]
+            }
+          }
+        },
+        {
+          "name": "05. Reject Pemesanan",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+                { "key": "alasan", "value": "Data tidak lengkap", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/pemesanan/{{pemesanan_id}}/reject",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "pemesanan", "{{pemesanan_id}}", "reject"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. Admin - Download",
+      "item": [
+        {
+          "name": "01. Get All Downloads",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/download",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "download"]
+            }
+          }
+        },
+        {
+          "name": "02. Create Download",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+                { "key": "nama_file", "value": "Test Download.pdf", "type": "text" },
+                { "key": "keterangan", "value": "File test download", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/download",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "download"]
+            }
+          }
+        },
+        {
+          "name": "03. Update Download",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+                { "key": "_method", "value": "PUT", "type": "text" },
+                { "key": "nama_file", "value": "Test Download Updated.pdf", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/download/{{download_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "download", "{{download_id}}"]
+            }
+          }
+        },
+        {
+          "name": "04. Delete Download",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+                { "key": "_method", "value": "DELETE", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/download/{{download_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "download", "{{download_id}}"]
+            }
+          }
+        },
+        {
+          "name": "05. Toggle Download Status",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/download/{{download_id}}/toggle-status",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "download", "{{download_id}}", "toggle-status"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "10. Admin - Master Anggaran (Program)",
+      "item": [
+        {
+          "name": "01. Get All Programs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/master-anggaran/program",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "master-anggaran", "program"]
+            }
+          }
+        },
+        {
+          "name": "02. Create Program",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+                { "key": "kode_program", "value": "001", "type": "text" },
+                { "key": "nama_program", "value": "Program Test", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/master-anggaran/program",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "master-anggaran", "program"]
+            }
+          }
+        },
+        {
+          "name": "03. Update Program",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+                { "key": "_method", "value": "PUT", "type": "text" },
+                { "key": "nama_program", "value": "Program Test Updated", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/master-anggaran/program/{{program_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "master-anggaran", "program", "{{program_id}}"]
+            }
+          }
+        },
+        {
+          "name": "04. Delete Program",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+                { "key": "_method", "value": "DELETE", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/master-anggaran/program/{{program_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "master-anggaran", "program", "{{program_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "11. Admin - Master Anggaran (Kegiatan)",
+      "item": [
+        {
+          "name": "01. Get All Kegiatans",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/master-anggaran/kegiatan",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "master-anggaran", "kegiatan"]
+            }
+          }
+        },
+        {
+          "name": "02. Create Kegiatan",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+                { "key": "program_id", "value": "{{program_id}}", "type": "text" },
+                { "key": "kode_kegiatan", "value": "001", "type": "text" },
+                { "key": "nama_kegiatan", "value": "Kegiatan Test", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/master-anggaran/kegiatan",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "master-anggaran", "kegiatan"]
+            }
+          }
+        },
+        {
+          "name": "03. Update Kegiatan",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+                { "key": "_method", "value": "PUT", "type": "text" },
+                { "key": "nama_kegiatan", "value": "Kegiatan Test Updated", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/master-anggaran/kegiatan/{{kegiatan_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "master-anggaran", "kegiatan", "{{kegiatan_id}}"]
+            }
+          }
+        },
+        {
+          "name": "04. Delete Kegiatan",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+                { "key": "_method", "value": "DELETE", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/master-anggaran/kegiatan/{{kegiatan_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "master-anggaran", "kegiatan", "{{kegiatan_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "12. Admin - Master Anggaran (Output)",
+      "item": [
+        {
+          "name": "01. Get All Outputs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/master-anggaran/output",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "master-anggaran", "output"]
+            }
+          }
+        },
+        {
+          "name": "02. Create Output",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+                { "key": "kegiatan_id", "value": "{{kegiatan_id}}", "type": "text" },
+                { "key": "kode_output", "value": "001", "type": "text" },
+                { "key": "nama_output", "value": "Output Test", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/master-anggaran/output",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "master-anggaran", "output"]
+            }
+          }
+        },
+        {
+          "name": "03. Update Output",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+                { "key": "_method", "value": "PUT", "type": "text" },
+                { "key": "nama_output", "value": "Output Test Updated", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/master-anggaran/output/{{output_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "master-anggaran", "output", "{{output_id}}"]
+            }
+          }
+        },
+        {
+          "name": "04. Delete Output",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+                { "key": "_method", "value": "DELETE", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/master-anggaran/output/{{output_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "master-anggaran", "output", "{{output_id}}"]
+            }
+          }
+        },
+        {
+          "name": "05. Get Kegiatan by Program for Output",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/master-anggaran/get-kegiatan/{{program_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "master-anggaran", "get-kegiatan", "{{program_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "13. Admin - Master Anggaran (Sub Output)",
+      "item": [
+        {
+          "name": "01. Get All Sub Outputs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/master-anggaran/sub-output",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "master-anggaran", "sub-output"]
+            }
+          }
+        },
+        {
+          "name": "02. Create Sub Output",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+                { "key": "output_id", "value": "{{output_id}}", "type": "text" },
+                { "key": "kode_sub_output", "value": "001", "type": "text" },
+                { "key": "nama_sub_output", "value": "Sub Output Test", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/master-anggaran/sub-output",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "master-anggaran", "sub-output"]
+            }
+          }
+        },
+        {
+          "name": "03. Update Sub Output",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+                { "key": "_method", "value": "PUT", "type": "text" },
+                { "key": "nama_sub_output", "value": "Sub Output Test Updated", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/master-anggaran/sub-output/{{sub_output_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "master-anggaran", "sub-output", "{{sub_output_id}}"]
+            }
+          }
+        },
+        {
+          "name": "04. Delete Sub Output",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "_token", "value": "{{csrf_token}}", "type": "text" },
+                { "key": "_method", "value": "DELETE", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/master-anggaran/sub-output/{{sub_output_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "master-anggaran", "sub-output", "{{sub_output_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "14. User Templates",
+      "item": [
+        {
+          "name": "01. Get All User Templates",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/user/templates",
+              "host": ["{{base_url}}"],
+              "path": ["user", "templates"]
+            }
+          }
+        },
+        {
+          "name": "02. Get Latest Template",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/user/templates/latest",
+              "host": ["{{base_url}}"],
+              "path": ["user", "templates", "latest"]
+            }
+          }
+        },
+        {
+          "name": "03. Download Template",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/user/templates/{{template_id}}/download",
+              "host": ["{{base_url}}"],
+              "path": ["user", "templates", "{{template_id}}", "download"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "15. Debug",
+      "item": [
+        {
+          "name": "01. Debug Session & Cookies",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/debug-session",
+              "host": ["{{base_url}}"],
+              "path": ["debug-session"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

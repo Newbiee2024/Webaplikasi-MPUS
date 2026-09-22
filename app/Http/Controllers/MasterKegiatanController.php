@@ -10,6 +10,13 @@ use Illuminate\Support\Facades\Schema;
 
 class MasterKegiatanController extends Controller
 {
+    // API Method untuk mobile
+public function apiGetByProgram($programId)
+{
+    // Karena tabel kegiatan sudah tidak punya relasi program_id, ambil semua
+    $kegiatans = MasterKegiatan::all();
+    return response()->json($kegiatans);
+}
     public function index()
     {
         $kegiatans = MasterKegiatan::all();
@@ -73,7 +80,7 @@ class MasterKegiatanController extends Controller
         }
     }
 
-    public function edit($id)
+    public function edit(int $id)
     {
         $kegiatan = MasterKegiatan::findOrFail($id);
         return view('master-anggaran.kegiatan.edit', compact('kegiatan'));
