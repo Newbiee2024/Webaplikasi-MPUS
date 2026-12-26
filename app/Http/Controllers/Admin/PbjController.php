@@ -78,19 +78,28 @@ class PbjController extends Controller
         return redirect()->route('admin.pbj.index')->with('success', 'PBJ berhasil diperbarui!');
     }
     
-    public function destroy($id)
-    {
-        if (!Auth::check()) {
-            return response()->json(['error' => 'Silakan login terlebih dahulu.'], 401);
-        }
-        
-        if (Auth::user()->role !== 'admin') {
-            return response()->json(['error' => 'Akses ditolak.'], 403);
-        }
-        
-        $pbj = Pbj::findOrFail($id);
-        $pbj->delete();
-        
+    public function destroy(Request $request, $id)
+{
+    if (!Auth::check()) {
+        return $request->expectsJson()
+            ? response()->json(['error' => 'Silakan login terlebih dahulu.'], 401)
+            : redirect()->route('login')->with('error', 'Silakan login terlebih dahulu.');
+    }
+
+    if (Auth::user()->role !== 'admin') {
+        return $request->expectsJson()
+            ? response()->json(['error' => 'Akses ditolak.'], 403)
+            : redirect()->route('user.dashboard')->with('error', 'Akses ditolak.');
+    }
+
+    $pbj = Pbj::findOrFail($id);
+    $pbj->delete();
+
+    if ($request->expectsJson()) {
         return response()->json(['success' => 'PBJ berhasil dihapus!']);
     }
+
+    return redirect()->route('admin.pbj.index')
+        ->with('success', 'PBJ berhasil dihapus!');
+}
 }
